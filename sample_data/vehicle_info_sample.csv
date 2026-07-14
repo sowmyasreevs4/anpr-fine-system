@@ -1,0 +1,4 @@
+id,number_plate,owner_name,email,license_id,phone
+1,MH12AB1234,John Doe,john.doe@example.com,DL0000000001,9000000001
+2,KA05CD5678,Jane Smith,jane.smith@example.com,DL0000000002,9000000002
+3,TN09EF9012,Sam Wilson,sam.wilson@example.com,DL0000000003,9000000003

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Home | ANPR Fine System{% endblock %}
+{% block content %}
+<section class="hero">
+    <h1>Automatic Number Plate Recognition</h1>
+    <p>A prototype system for detecting vehicle number plates and automatically issuing fine notices to registered owners.</p>
+    <div class="hero-actions">
+        <a href="{{ url_for('login') }}" class="btn">Login</a>
+        <a href="{{ url_for('register') }}" class="btn btn-outline">Register</a>
+    </div>
+</section>
+{% endblock %}

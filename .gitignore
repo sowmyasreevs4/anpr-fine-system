@@ -1,0 +1,29 @@
+# Environment & secrets
+.env
+*.env
+
+# Databases (generated at runtime — never commit real data)
+*.db
+*.sqlite3
+
+# Generated exports
+vehicle_info_export.csv
+fines_export.csv
+
+# Captured images from OCR detection
+captured_images/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

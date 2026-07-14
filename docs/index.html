@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Number Plate Fine System — final year project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1c1c1a;
+  --paper: #fbfaf7;
+  --muted: #6b6a64;
+  --line: #ddd9d0;
+  --accent: #a13d2b;
+  --card: #f3f1ea;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+header.page-head {
+  padding: 64px 0 32px;
+  border-bottom: 1px solid var(--line);
+}
+.kicker {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+h1 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 600;
+  font-size: 2.3rem;
+  line-height: 1.2;
+  margin: 0 0 18px;
+  max-width: 560px;
+}
+.dek {
+  font-size: 1.08rem;
+  color: #45443f;
+  max-width: 540px;
+  margin-bottom: 26px;
+}
+.head-links {
+  display: flex;
+  gap: 20px;
+  font-size: 0.95rem;
+}
+.head-links a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.head-links a:hover { border-bottom-color: var(--accent); }
+
+main { padding: 44px 0; }
+main section { margin-bottom: 56px; }
+
+h2 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 600;
+  font-size: 1.4rem;
+  margin: 0 0 16px;
+}
+
+p { margin: 0 0 16px; }
+p:last-child { margin-bottom: 0; }
+
+.flow-note {
+  background: var(--card);
+  border-left: 3px solid var(--accent);
+  padding: 18px 22px;
+  font-size: 0.97rem;
+  border-radius: 2px;
+}
+.flow-note code {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.86em;
+  background: #eae6da;
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+figure { margin: 28px 0; }
+figure img {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  display: block;
+}
+figcaption {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-top: 8px;
+}
+figcaption b { color: var(--ink); font-weight: 600; }
+
+.stack-list { list-style: none; margin: 0; padding: 0; }
+.stack-list li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  gap: 16px;
+}
+.stack-list li:last-child { border-bottom: none; }
+.stack-name {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.85rem;
+  font-weight: 600;
+  min-width: 110px;
+  color: var(--accent);
+  padding-top: 2px;
+}
+.stack-desc { color: #45443f; font-size: 0.96rem; }
+
+.limits { padding: 0; margin: 0; list-style: none; }
+.limits li {
+  margin-bottom: 14px;
+  padding-left: 18px;
+  position: relative;
+}
+.limits li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--muted);
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 32px 0 60px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+footer a { color: var(--accent); }
+
+@media (max-width: 600px) {
+  h1 { font-size: 1.85rem; }
+  header.page-head { padding: 44px 0 28px; }
+}
+
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="page-head">
+  <div class="wrap">
+    <div class="kicker">Final year project — Easwari Engineering College, 2026</div>
+    <h1>A number plate recognition system that emails you a fine</h1>
+    <p class="dek">Built with a team for our final year: point a webcam at traffic, and if it sees a plate that's in our database, it automatically emails the owner a notice. It's a prototype, not a production system — the writeup below is honest about what works and what doesn't.</p>
+    <div class="head-links">
+      <a href="https://github.com/sowmyasreevs4/anpr-fine-system" target="_blank" rel="noopener">Source on GitHub</a>
+      <a href="project_report.pdf">Read the report (PDF)</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section>
+      <h2>What it actually does</h2>
+      <p>The core idea: most traffic fine systems still rely on a person watching a camera feed. We wanted to see how far we could get automating that with tools anyone can install for free — OpenCV, Tesseract, and a Flask app to tie it together.</p>
+      <p class="flow-note">
+        A webcam frame comes in → <code>OpenCV</code> finds plate-shaped rectangles in it (by contour shape and aspect ratio) → <code>Tesseract</code> reads whatever text is in that rectangle → we check that text against a small <code>SQLite</code> table of registered plates → if it matches, an email goes out over <code>SMTP</code> with the fine amount, and the fine gets logged.
+      </p>
+      <p>That's it. No machine learning model of our own — we leaned entirely on existing libraries, which was a deliberate scope decision for a one-semester project.</p>
+    </section>
+
+    <section>
+      <h2>What the app looks like</h2>
+      <p>These are real screens from the running app (with placeholder data — no real names or emails, for obvious reasons).</p>
+
+      <figure>
+        <img src="assets/home.png" alt="Home page of the app">
+        <figcaption><b>Home.</b> Nothing fancy — a login/register split, since the fine records and vehicle registry are behind auth.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="assets/data.png" alt="Vehicle registration form">
+        <figcaption><b>Registering a vehicle.</b> This is how a plate gets into the system in the first place — plate number, owner details, contact info.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="assets/fines.png" alt="Table of issued fines">
+        <figcaption><b>Fine log.</b> Every match the detector confirms gets written here, so there's a record independent of whatever email did or didn't send.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Why this page isn't the live app</h2>
+      <p>The detection step calls <code style="font-family: ui-monospace, monospace; background: var(--card); padding: 1px 5px; border-radius: 3px;">cv2.VideoCapture(0)</code> — that's your computer's actual webcam. A cloud server doesn't have one, so there's no honest way to "deploy" the live detection part without either faking it or renting camera hardware, neither of which felt worth doing for a portfolio piece. So: this page is a walkthrough of the real, working local app, and the code is all on GitHub if you want to run it yourself.</p>
+    </section>
+
+    <section>
+      <h2>Built with</h2>
+      <ul class="stack-list">
+        <li><span class="stack-name">Flask</span><span class="stack-desc">the web app itself — routes, sessions, forms</span></li>
+        <li><span class="stack-name">OpenCV</span><span class="stack-desc">finds candidate plate regions in each frame</span></li>
+        <li><span class="stack-name">Tesseract</span><span class="stack-desc">OCR — turns the plate image into text</span></li>
+        <li><span class="stack-name">SQLite</span><span class="stack-desc">stores registered vehicles and the fine log</span></li>
+        <li><span class="stack-name">smtplib</span><span class="stack-desc">sends the actual fine notification email</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>What's not solved yet</h2>
+      <ul class="limits">
+        <li>OCR accuracy drops fast on angled, dirty, or badly-lit plates — a proper YOLO-based detector would likely do much better than our contour-and-aspect-ratio approach, but that was out of scope for the timeline we had.</li>
+        <li>Indian plates in particular vary a lot in font and layout, which our detector isn't tuned for specifically.</li>
+        <li>Every match currently issues the same flat fine — no escalation for repeat offenders yet, though the fine log has what's needed to add that.</li>
+        <li>This was never hardened for real use: passwords aren't hashed, there's no rate limiting, no HTTPS. It's a proof of concept, not something you'd point at real traffic.</li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Team project, final year of B.E. Computer Science &mdash; Easwari Engineering College. <a href="https://github.com/sowmyasreevs4/anpr-fine-system" target="_blank" rel="noopener">Full source and setup instructions on GitHub.</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

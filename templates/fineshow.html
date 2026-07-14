@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Fines | ANPR Fine System{% endblock %}
+{% block content %}
+<section class="table-card">
+    <h2>Issued Fines</h2>
+
+    {% if result %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Number Plate</th>
+                <th>Email</th>
+                <th>Owner Name</th>
+                <th>Fine Amount</th>
+                <th>Issued At</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in result %}
+            <tr>
+                {% for value in row %}
+                <td>{{ value }}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No fines issued yet.</p>
+    {% endif %}
+</section>
+{% endblock %}

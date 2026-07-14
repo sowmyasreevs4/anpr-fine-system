@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Register Vehicle | ANPR Fine System{% endblock %}
+{% block content %}
+<section class="form-card">
+    <h2>Register a Vehicle</h2>
+
+    {% if msg %}
+        <p class="success-msg">{{ msg }}</p>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('upload') }}">
+        <label for="number_plate">Number Plate</label>
+        <input type="text" id="number_plate" name="number_plate" placeholder="e.g. HR26DK8337" required>
+
+        <label for="owner_name">Owner Name</label>
+        <input type="text" id="owner_name" name="owner_name" required>
+
+        <label for="email">Owner Email</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="license_id">License ID</label>
+        <input type="text" id="license_id" name="license_id" required>
+
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" required>
+
+        <button type="submit" class="btn">Register Vehicle</button>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Tracking | ANPR Fine System{% endblock %}
+{% block content %}
+<section class="form-card">
+    <h2>Live Number Plate Tracking</h2>
+    <p>Starts the webcam feed and scans for registered vehicle number plates. When a match is found, a fine notice is automatically emailed to the owner.</p>
+
+    {% if message %}
+        <p class="info-msg">{{ message }}</p>
+    {% endif %}
+
+    <a href="{{ url_for('track') }}" class="btn">Start Tracking</a>
+</section>
+{% endblock %}
